@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>HAPTIC Control</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>HAPTIC Control</h1>
+        <p class="subtitle">Remote controller for receiver</p>
+      </header>
+
+      <section id="connect-section" class="panel">
+        <label for="server-url">Server URL</label>
+        <input id="server-url" type="url" autocomplete="off" />
+
+        <label for="pair-code">Pairing code</label>
+        <input
+          id="pair-code"
+          type="text"
+          maxlength="8"
+          autocomplete="off"
+          placeholder="AB12CD34"
+        />
+
+        <button id="connect-btn" type="button">Connect</button>
+        <p class="panel-hint connect-hint">
+          Use the code shown on the receiver screen.
+        </p>
+      </section>
+
+      <section id="banner-error" class="banner banner-error hidden" role="alert"></section>
+
+      <section id="control-section" class="hidden">
+        <p id="room-label" class="room-label">Room —</p>
+        <p id="status-label" class="status-label">disconnected</p>
+        <p id="live-power" class="live-power">Power: 50%</p>
+
+        <button id="output-btn" type="button" class="output-btn active">Output: ON</button>
+
+        <div id="mode-buttons" class="mode-buttons"></div>
+
+        <div id="intensity-panel" class="slider-block">
+          <label for="intensity-slider">Intensity</label>
+          <input id="intensity-slider" type="range" />
+          <span id="intensity-value" class="slider-value">50%</span>
+        </div>
+
+        <div id="manual-panel" class="hidden">
+          <div class="slider-block">
+            <label for="pulse-slider">Pulse length</label>
+            <input id="pulse-slider" type="range" />
+            <span id="pulse-value" class="slider-value">100 ms</span>
+          </div>
+          <p class="panel-hint">
+            Y: 60% power at 30% height · X: ~1s pause in right 70%
+          </p>
+          <div id="xy-pad" aria-label="Manual XY pad">
+            <div id="xy-pad-dot"></div>
+          </div>
+        </div>
+
+        <button id="disconnect-btn" type="button" class="disconnect-btn">Disconnect</button>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
