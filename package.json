@@ -1,0 +1,24 @@
+{
+  "name": "haptic-system",
+  "private": true,
+  "workspaces": [
+    "shared",
+    "server",
+    "receiver-web",
+    "mobile-app"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @haptic/shared",
+    "build:server": "npm run build -w @haptic/server",
+    "build:receiver": "npm run build -w @haptic/receiver-web",
+    "build": "npm run build:shared && npm run build:server && npm run build:receiver",
+    "start:server": "npm run start -w @haptic/server",
+    "dev:receiver": "npm run dev -w @haptic/receiver-web",
+    "dev:mobile": "npm run build:shared && npm run start -w @haptic/mobile-app",
+    "test:server": "npm run test -w @haptic/server",
+    "test:e2e": "npm run e2e -w @haptic/server"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>HAPTIC Receiver</title>
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <h1>HAPTIC Receiver</h1>
+        <p class="subtitle">Real-time haptic execution engine</p>
+      </header>
+
+      <section class="panel connect-panel">
+        <label for="server-url">Server URL</label>
+        <input id="server-url" type="url" autocomplete="off" />
+
+        <label for="pair-code">Pairing code (leave empty to create room)</label>
+        <input id="pair-code" type="text" maxlength="8" autocomplete="off" placeholder="AUTO" />
+
+        <button id="connect-btn" type="button">Connect</button>
+      </section>
+
+      <section id="output-panel" class="panel hidden">
+        <p class="panel-title">Output target</p>
+        <div id="output-toggle" class="toggle-group" role="group" aria-label="Output target">
+          <button type="button" data-target="gamepad">Gamepad</button>
+          <button type="button" data-target="phone">Phone</button>
+        </div>
+      </section>
+
+      <section id="banner-error" class="banner banner-error hidden" role="alert"></section>
+      <section id="banner-ios" class="banner banner-warn hidden" role="status">
+        iOS Safari has limited vibration support. For phone receiver, use Android Chrome.
+      </section>
+      <section id="banner-no-output" class="banner banner-error hidden" role="alert">
+        No haptic output available. Connect a gamepad or use a browser with Vibration API.
+      </section>
+
+      <section class="panel meter-panel">
+        <p class="panel-title">Live output</p>
+        <p class="live-mode">MODE: <span id="live-mode">WAVE</span></p>
+        <p class="live-power">Power: <span id="live-power">50%</span></p>
+        <div class="meter-row">
+          <span class="meter-label">Level</span>
+          <div class="meter-track"><div id="meter-intensity" class="meter-fill"></div></div>
+        </div>
+      </section>
+
+      <section id="control-panel" class="panel">
+        <p class="panel-title">Control</p>
+        <div id="mode-buttons" class="mode-buttons" data-local-control></div>
+
+        <div id="intensity-panel" class="slider-block" data-local-control>
+          <label for="intensity-slider">Intensity</label>
+          <input id="intensity-slider" type="range" />
+          <span id="intensity-value" class="slider-value">50%</span>
+        </div>
+
+        <div id="manual-panel" class="hidden" data-local-control>
+          <div class="slider-block">
+            <label for="pulse-slider">Pulse length</label>
+            <input id="pulse-slider" type="range" />
+            <span id="pulse-value" class="slider-value">100 ms</span>
+          </div>
+          <p class="panel-hint">Y: 60% power at 30% height · X: ~1s pause in right 70%</p>
+          <div id="test-pad" aria-label="Manual XY pad">
+            <div id="test-pad-dot"></div>
+          </div>
+        </div>
+
+        <div class="control-actions">
+          <button id="output-toggle-btn" type="button" class="active">Output: ON</button>
+          <button id="disconnect-btn" type="button" disabled>Disconnect peer</button>
+        </div>
+      </section>
+
+      <section class="panel status-panel">
+        <dl id="status">
+          <div><dt>Socket</dt><dd id="status-socket">disconnected</dd></div>
+          <div><dt>Peer</dt><dd id="status-peer">—</dd></div>
+          <div><dt>Room</dt><dd id="status-room">—</dd></div>
+          <div><dt>Output</dt><dd id="status-output">—</dd></div>
+          <div><dt>Gamepad</dt><dd id="status-gamepad">—</dd></div>
+          <div><dt>Vibration API</dt><dd id="status-vibrate">—</dd></div>
+          <div><dt>FPS</dt><dd id="status-fps">0</dd></div>
+        </dl>
+      </section>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
+
